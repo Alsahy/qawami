@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قوامي" />
+  <title>قوامي — صحة القوام، اللياقة الوظيفية وقاع الحوض</title>
+
+  <!-- Inline PWA Manifest -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D9%82%D9%88%D8%A7%D9%85%D9%8A%20-%20%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%AD%D9%88%D8%B6%22%2C%22short_name%22%3A%22%D9%82%D9%88%D8%A7%D9%85%D9%8A%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B1220%22%2C%22theme_color%22%3A%22%230B1220%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%7D" />
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0B1220',
+              900: '#131D31',
+              800: '#1E293B',
+              700: '#334155',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #060a14;
+      color: #f1f5f9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth Tab Entry */
+    .tab-panel {
+      animation: fadeSlideUp 0.24s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glow Utilities */
+    .gold-glow {
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.22), inset 0 0 12px rgba(251, 191, 36, 0.08);
+    }
+    .cyan-glow {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.22);
+    }
+
+    /* Confetti Celebration */
+    .confetti-piece {
+      position: fixed;
+      top: -14px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 120;
+      pointer-events: none;
+      animation: confettiFall 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Kegel Breathing Ring Animations */
+    .kegel-ring-squeeze {
+      transform: scale(1.12);
+      box-shadow: 0 0 36px rgba(6, 182, 212, 0.45), inset 0 0 24px rgba(6, 182, 212, 0.25);
+      border-color: #06B6D4;
+    }
+    .kegel-ring-relax {
+      transform: scale(0.94);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.35), inset 0 0 18px rgba(16, 185, 129, 0.18);
+      border-color: #10B981;
+    }
+
+    /* ==========================================================
+       OFFLINE ANIMATED SVG DIAGRAMS FOR ALL 11 EXERCISES
+       ========================================================== */
+    @keyframes towelArc {
+      0%, 100% { transform: rotate(-68deg); }
+      50% { transform: rotate(105deg); }
+    }
+    .anim-towel-arms { transform-origin: 110px 72px; animation: towelArc 3.2s ease-in-out infinite; }
+
+    @keyframes proneTLift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      45%, 60% { transform: translateY(-16px) rotate(-14deg); }
+    }
+    @keyframes scapulaGlow {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      45%, 60% { opacity: 1; transform: scale(1.2); }
+    }
+    .anim-prone-arm { transform-origin: 120px 118px; animation: proneTLift 2.8s ease-in-out infinite; }
+    .anim-scapula { transform-origin: 96px 136px; animation: scapulaGlow 2.8s ease-in-out infinite; }
+
+    @keyframes bdArmFront {
+      0%, 15%, 85%, 100% { transform: rotate(0deg); }
+      35%, 65% { transform: rotate(-88deg); }
+    }
+    @keyframes bdLegBack {
+      0%, 15%, 85%, 100% { transform: rotate(0deg); }
+      35%, 65% { transform: rotate(84deg); }
+    }
+    .anim-bd-arm { transform-origin: 85px 96px; animation: bdArmFront 3.4s ease-in-out infinite; }
+    .anim-bd-leg { transform-origin: 145px 96px; animation: bdLegBack 3.4s ease-in-out infinite; }
+
+    @keyframes squatTorso {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      45%, 55% { transform: translate(-18px, 34px) rotate(22deg); }
+    }
+    @keyframes squatThigh {
+      0%, 100% { transform: rotate(0deg); }
+      45%, 55% { transform: rotate(-72deg); }
+    }
+    @keyframes squatArms {
+      0%, 100% { transform: rotate(0deg); }
+      45%, 55% { transform: rotate(-78deg); }
+    }
+    .anim-squat-upper { transform-origin: 112px 104px; animation: squatTorso 2.8s ease-in-out infinite; }
+    .anim-squat-thigh { transform-origin: 112px 140px; animation: squatThigh 2.8s ease-in-out infinite; }
+    .anim-squat-arm { transform-origin: 112px 66px; animation: squatArms 2.8s ease-in-out infinite; }
+
+    @keyframes pushupBody {
+      0%, 100% { transform: rotate(0deg); }
+      48%, 55% { transform: rotate(15deg); }
+    }
+    @keyframes pushupArmBend {
+      0%, 100% { transform: scaleY(1); }
+      48%, 55% { transform: scaleY(0.42); }
+    }
+    .anim-pushup-body { transform-origin: 185px 146px; animation: pushupBody 2.6s ease-in-out infinite; }
+    .anim-pushup-arm { transform-origin: 68px 146px; animation: pushupArmBend 2.6s ease-in-out infinite; }
+
+    @keyframes kegelLift {
+      0%, 100% { transform: translateY(6px) scaleX(1.06); stroke: #10B981; }
+      45%, 60% { transform: translateY(-9px) scaleX(0.92); stroke: #06B6D4; }
+    }
+    @keyframes kegelAura {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      45%, 60% { opacity: 0.9; transform: scale(1.18); }
+    }
+    .anim-kegel-floor { transform-origin: 110px 115px; animation: kegelLift 3.6s ease-in-out infinite; }
+    .anim-kegel-aura { transform-origin: 110px 104px; animation: kegelAura 3.6s ease-in-out infinite; }
+
+    @keyframes pelvicTilt {
+      0%, 100% { transform: translateY(-5px) rotate(4deg); }
+      45%, 60% { transform: translateY(4px) rotate(-3deg); }
+    }
+    .anim-pelvic-tilt { transform-origin: 110px 144px; animation: pelvicTilt 3s ease-in-out infinite; }
+
+    @keyframes bridgeLift {
+      0%, 100% { transform: rotate(0deg); }
+      45%, 60% { transform: rotate(-22deg); }
+    }
+    .anim-bridge-torso { transform-origin: 68px 142px; animation: bridgeLift 2.8s ease-in-out infinite; }
+
+    @keyframes plankBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.35; r: 12; }
+      50% { opacity: 0.95; r: 19; }
+    }
+    .anim-plank-body { animation: plankBreathe 2.4s ease-in-out infinite; }
+    .anim-core-pulse { animation: corePulse 2.4s ease-in-out infinite; }
+
+    @keyframes hangStretch {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    .anim-hang-body { animation: hangStretch 3s ease-in-out infinite; }
+
+    @keyframes pullupRise {
+      0%, 100% { transform: translateY(0px); }
+      45%, 55% { transform: translateY(-38px); }
+    }
+    @keyframes pullupArmShrink {
+      0%, 100% { transform: scaleY(1); }
+      45%, 55% { transform: scaleY(0.32); }
+    }
+    .anim-pullup-body { animation: pullupRise 2.8s ease-in-out infinite; }
+    .anim-pullup-arms { transform-origin: 110px 28px; animation: pullupArmShrink 2.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-[#060a14] text-slate-100 antialiased selection:bg-cyan-500/30">
+
+  <!-- Mobile App Shell Container -->
+  <div id="app-shell" class="relative mx-auto min-h-screen max-w-[480px] bg-[#0B1220] sm:border-x sm:border-slate-800/80 sm:shadow-2xl sm:shadow-black/60 flex flex-col pb-24">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0B1220]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg class="w-5 h-5 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">قوامي</h1>
+          <p id="header-date" class="text-[11px] text-slate-400 font-medium"></p>
+        </div>
+      </div>
+
+      <!-- Gold Streak Badge -->
+      <button onclick="switchTab('stages')" class="flex items-center gap-1.5 bg-[#131D31] hover:bg-[#1E293B] border border-amber-500/35 px-3 py-1.5 rounded-full transition active:scale-95">
+        <span class="text-sm">🔥</span>
+        <span id="header-streak" class="text-sm font-black text-amber-400">0</span>
+        <span class="text-[11px] text-slate-400 font-bold">يوم</span>
+      </button>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-6 space-y-4">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Floating Rest Timer Pill -->
+    <div id="rest-timer-bar" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[448px] bg-[#131D31]/95 backdrop-blur-lg border border-cyan-500/45 rounded-2xl p-3 shadow-2xl shadow-black/80 cyan-glow">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center">
+            <span id="rest-timer-display" class="text-sm font-black text-cyan-300 tabular-nums">0:45</span>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-white">مؤقت الراحة بين الجولات</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <button onclick="setRestPreset(45)" class="text-[10px] px-2 py-0.5 rounded-md bg-[#1E293B] hover:bg-cyan-500/20 text-cyan-300 font-bold transition">45ث</button>
+              <button onclick="setRestPreset(60)" class="text-[10px] px-2 py-0.5 rounded-md bg-[#1E293B] hover:bg-cyan-500/20 text-cyan-300 font-bold transition">60ث</button>
+              <button onclick="addRestSeconds(15)" class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold transition">+15ث</button>
+            </div>
+          </div>
+        </div>
+        <button onclick="stopRestTimer()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-slate-300 transition active:scale-95">
+          تخطي
+        </button>
+      </div>
+      <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-2.5">
+        <div id="rest-timer-progress" class="h-full bg-gradient-to-l from-cyan-400 to-emerald-400 transition-all duration-1000" style="width: 100%"></div>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[480px] bg-[#0B1220]/95 backdrop-blur-lg border-t border-slate-800/90 px-2 py-2 flex items-center justify-around">
+      <button onclick="switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl transition w-1/4">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-bold">اليوم</span>
+      </button>
+
+      <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl transition w-1/4">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[11px] font-bold">الجدول</span>
+      </button>
+
+      <button onclick="switchTab('exercises')" data-tab="exercises" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl transition w-1/4">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-bold">التمارين</span>
+      </button>
+
+      <button onclick="switchTab('stages')" data-tab="stages" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl transition w-1/4">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span class="text-[11px] font-bold">المراحل</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2rem)] max-w-[420px] bg-[#1E293B] border border-cyan-500/45 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-bold">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Exercise Video & Form Bottom-Sheet Modal -->
+  <div id="exercise-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#131D31] border border-slate-700/80 w-full max-w-[460px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-ex-category" class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 mb-1"></span>
+          <h2 id="modal-ex-name" class="text-base font-black text-white leading-snug"></h2>
+          <p id="modal-ex-reps" class="text-xs text-emerald-400 font-bold mt-0.5"></p>
+        </div>
+        <button onclick="closeExerciseModal()" class="w-9 h-9 rounded-xl bg-[#1E293B] hover:bg-slate-700 flex items-center justify-center text-slate-300 transition shrink-0 font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Verified Clickable YouTube Preview Card (Zero broken iframes!) -->
+      <div id="modal-youtube-container"></div>
+
+      <!-- Kegel Guided Timer Shortcut (Only for Kegel) -->
+      <div id="modal-kegel-launch" class="hidden">
+        <button onclick="closeExerciseModal(); openKegelModal();" class="w-full py-3 rounded-2xl bg-gradient-to-l from-cyan-500 to-emerald-500 text-navy-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition">
+          <span>⏱️</span> تشغيل مؤقت كيجل التفاعلي (شد / إرخاء)
+        </button>
+      </div>
+
+      <!-- Built-in Hold Timer (For Plank & Dead Hang) -->
+      <div id="modal-hold-timer" class="hidden bg-cyan-950/40 border border-cyan-500/35 rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-cyan-300">مؤقت الثبات المدمج</p>
+          <p id="hold-timer-display" class="text-2xl font-black text-white tabular-nums mt-0.5">0:45</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setHoldDuration(30)" class="text-xs px-2.5 py-1.5 rounded-xl bg-[#1E293B] text-slate-200 font-bold">30ث</button>
+          <button onclick="setHoldDuration(45)" class="text-xs px-2.5 py-1.5 rounded-xl bg-[#1E293B] text-slate-200 font-bold">45ث</button>
+          <button onclick="setHoldDuration(60)" class="text-xs px-2.5 py-1.5 rounded-xl bg-[#1E293B] text-slate-200 font-bold">60ث</button>
+          <button id="hold-timer-btn" onclick="toggleHoldTimer()" class="text-xs px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-extrabold transition">ابدأ</button>
+        </div>
+      </div>
+
+      <!-- Offline Animated SVG Preview -->
+      <div class="bg-[#0B1220] border border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-center relative">
+        <span class="absolute top-2.5 right-3 text-[10px] font-bold text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-full">رسم توضيحي بدون إنترنت</span>
+        <div id="modal-ex-svg" class="w-full max-w-[230px] h-[155px] flex items-center justify-center mt-2"></div>
+      </div>
+
+      <!-- Step-by-Step Arabic Cues -->
+      <div class="bg-[#0B1220] border border-slate-800 rounded-2xl p-4 space-y-2">
+        <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+          <span class="text-cyan-400">●</span> خطوات الأداء الصحيح
+        </h3>
+        <ol id="modal-ex-steps" class="space-y-2 text-xs text-slate-300 leading-relaxed list-decimal list-inside"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in Guided Kegel Timer Modal -->
+  <div id="kegel-modal" class="hidden fixed inset-0 z-[55] bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#131D31] border border-cyan-500/35 w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl p-5 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-black text-white">مؤقت كيجل التفاعلي ⏱️</h2>
+          <p class="text-[11px] text-slate-400">تنفس بهدوء ولا تشد البطن أو الأرداف</p>
+        </div>
+        <button onclick="closeKegelModal()" class="w-9 h-9 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <!-- Customize Hold Duration (3s / 5s / 8s) -->
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="setKegelDuration(3)" id="kegel-dur-3" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition">3 ثوانٍ (مبتدئ)</button>
+        <button onclick="setKegelDuration(5)" id="kegel-dur-5" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition">5 ثوانٍ (قياسي)</button>
+        <button onclick="setKegelDuration(8)" id="kegel-dur-8" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition">8 ثوانٍ (متقدم)</button>
+      </div>
+
+      <!-- Animated Pulsing Breathing Ring -->
+      <div class="flex flex-col items-center justify-center py-4">
+        <div id="kegel-ring" class="w-44 h-44 rounded-full bg-[#0B1220] border-4 border-slate-700 flex flex-col items-center justify-center transition-all duration-700">
+          <span id="kegel-phase-label" class="text-sm font-black text-cyan-300 text-center px-3">استعد للبدء</span>
+          <span id="kegel-countdown" class="text-5xl font-black text-white tabular-nums mt-1">5</span>
+          <span id="kegel-sub-hint" class="text-[11px] text-slate-400 font-bold mt-1">ثوانٍ</span>
+        </div>
+      </div>
+
+      <!-- Reps & Sets Progress -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#0B1220] border border-slate-800 rounded-2xl p-3 text-center">
+          <p class="text-[11px] text-slate-400 font-bold">العدات في الجولة</p>
+          <p id="kegel-rep-display" class="text-lg font-black text-cyan-300 mt-0.5 tabular-nums">1 / 10</p>
+        </div>
+        <div class="bg-[#0B1220] border border-slate-800 rounded-2xl p-3 text-center">
+          <p class="text-[11px] text-slate-400 font-bold">الجولة الحالية</p>
+          <p id="kegel-set-display" class="text-lg font-black text-emerald-400 mt-0.5 tabular-nums">1 / 3</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2.5">
+        <button id="kegel-toggle-btn" onclick="toggleKegelTimer()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-l from-cyan-500 to-emerald-500 text-navy-950 font-black text-sm shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition">
+          ▶ ابدأ التمرين
+        </button>
+        <button onclick="resetKegelTimer()" class="px-4 py-3.5 rounded-2xl bg-[#1E293B] hover:bg-slate-700 text-slate-200 font-extrabold text-sm transition active:scale-95">
+          ↺ إعادة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Custom Dialog Modal (Install Guide / Import / Reset) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="custom-modal-box" class="bg-[#131D31] border border-slate-700 w-full max-w-[420px] rounded-3xl p-5 space-y-4 shadow-2xl">
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS: 11 VERIFIED EXERCISES, STAGES & WEEKLY SCHEDULE
+       ========================================================================= */
+
+    const STORAGE_KEY = 'qawami_app_v2';
+
+    const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5]; // Saturday -> Friday
+    const ARABIC_DAYS = {
+      0: 'الأحد',
+      1: 'الإثنين',
+      2: 'الثلاثاء',
+      3: 'الأربعاء',
+      4: 'الخميس',
+      5: 'الجمعة',
+      6: 'السبت',
+    };
+
+    const CATEGORY_LABELS = {
+      all: 'الكل (11)',
+      posture: 'القوام والظهر',
+      pelvic: 'قاع الحوض وكيجل',
+      strength: 'القوة الأساسية',
+    };
+
+    // 6 Streak Milestones
+    const STAGES = [
+      { id: 1, name: 'الشرارة', days: 3, icon: '⚡', desc: 'بداية كسر الروتين وإشعال عادة الحركة اليومية' },
+      { id: 2, name: 'البداية', days: 7, icon: '🔥', desc: 'أسبوع كامل من الانضباط وصحة القوام' },
+      { id: 3, name: 'الثبات', days: 14, icon: '🛡️', desc: 'أسبوعان! تيبّس المكتب يتراجع وثبات الجذع يتحسن' },
+      { id: 4, name: 'العادة', days: 30, icon: '🏛️', desc: 'شهر كامل — استقامة الظهر وتمارين الحوض أصبحت عادة' },
+      { id: 5, name: 'الانضباط', days: 60, icon: '💎', desc: 'قوة وظيفية حقيقية وطاقة ذهنية مستقرة طوال اليوم' },
+      { id: 6, name: 'أسلوب حياة', days: 100, icon: '👑', desc: 'إتقان كامل للصحة الوظيفية والالتزام الدائم' },
+    ];
+
+    // 11 Verified Exercises with Exact YouTube IDs
+    const EXERCISES = [
+      {
+        id: 'towel',
+        name: 'دوران الفوطة (Towel Rotations)',
+        category: 'posture',
+        sets: 3,
+        reps: '12-15 عدة',
+        routine: 'main',
+        videoId: 'gXE-gVzYD9w',
+        videoTitle: 'Shoulder Dislocations - Assisted Mobility',
+        channel: 'Rehab Hero',
+        duration: '0:19',
+        searchQuery: 'shoulder dislocations towel exercise proper form',
+        steps: [
+          'أمسك فوطة بقبضة أوسع من عرض كتفيك مع شدها جيداً.',
+          'ارفع ذراعيك مفرودتين للأعلى ثم مررهما خلف رأسك وصولاً لأسفل ظهرك دون ثني المرفقين.',
+          'عد ببطء للأمام مع الحفاظ على استقامة الظهر.'
+        ]
+      },
+      {
+        id: 'prone_t',
+        name: 'تمرين حرف T (Prone T-Poses)',
+        category: 'posture',
+        sets: 3,
+        reps: '12-15 عدة',
+        routine: 'main',
+        videoId: 'UdQ4lVjFl-4',
+        videoTitle: 'Prone T Exercise Form',
+        channel: 'Daily Workout Builder',
+        duration: '0:32',
+        searchQuery: 'prone T exercise posture upper back',
+        steps: [
+          'استلقِ على بطنك وافرد ذراعيك على الجانبين بشكل حرف T مع توجيه الإبهامين للأعلى.',
+          'ارفع ذراعيك ببطء واعصر لوحي الكتف للخلف واثبت ثانيتين.',
+          'أنزل ذراعيك ببطء واجعل نظرك للأرض لحماية الرقبة.'
+        ]
+      },
+      {
+        id: 'birddog',
+        name: 'تمرين Bird Dog',
+        category: 'posture',
+        sets: 3,
+        reps: '10-12 عدة/جانب',
+        routine: 'main',
+        videoId: 'xEDnlOxeJH4',
+        videoTitle: 'How to Do the Bird Dog Exercise',
+        channel: 'Hinge Health',
+        duration: '1:24',
+        searchQuery: 'bird dog exercise proper form physical therapy',
+        steps: [
+          'ارتكز على اليدين والركبتين بظهر مستقيم تماماً.',
+          'افرد ذراعك اليمنى للأمام وساقك اليسرى للخلف في خط مستقيم مع الجذع.',
+          'اثبت ثانيتين مع شد البطن دون ميلان الحوض، ثم بدّل الجانب.'
+        ]
+      },
+      {
+        id: 'squat',
+        name: 'القرفصاء (Bodyweight Squats)',
+        category: 'strength',
+        sets: 3,
+        reps: '15-20 عدة',
+        routine: 'main',
+        videoId: 'P-yaD24bUE8',
+        videoTitle: 'Bodyweight Squat Tutorial - Proper Form',
+        channel: 'Runna',
+        duration: '0:47',
+        searchQuery: 'bodyweight squat proper form tutorial',
+        steps: [
+          'قف مع مباعدة القدمين بعرض الكتفين وتوجيه الأصابع للخارج قليلاً.',
+          'انزل بحوضك للخلف والأسفل كأنك تجلس على كرسي مع استقامة الصدر.',
+          'ادفع الأرض بكعبيك للصعود واعصر الأرداف في الأعلى.'
+        ]
+      },
+      {
+        id: 'pushup',
+        name: 'الضغط (Push-ups)',
+        category: 'strength',
+        sets: 3,
+        reps: '10-15 عدة',
+        routine: 'main',
+        videoId: 'WDIpL0pjun0',
+        videoTitle: 'How to do a Push-Up | Proper Form',
+        channel: 'NASM',
+        duration: '0:14',
+        searchQuery: 'push up proper form tutorial',
+        steps: [
+          'ضع يديك أوسع قليلاً من الكتفين واجعل الجسم خطاً مستقيماً مع شد البطن.',
+          'انزل بصدرك ببطء والمرفقان بزاوية 45 درجة للخلف.',
+          'ادفع الأرض للصعود (يمكن أداؤه على الركبتين أو سطح مرتفع في البداية).'
+        ]
+      },
+      {
+        id: 'kegel',
+        name: 'تمارين كيجل (Kegel Exercises)',
+        category: 'pelvic',
+        sets: 3,
+        reps: '10 عدات (5ث شد / 5ث إرخاء)',
+        routine: 'both',
+        hasKegelTimer: true,
+        videoId: 'cJUlTNc9_Fs',
+        videoTitle: 'Identifying Pelvic Floor Muscles - Mens Beginner',
+        channel: 'TENA ANZ',
+        duration: '0:22',
+        searchQuery: 'kegel exercises for men pelvic floor physical therapy',
+        steps: [
+          'حدد عضلات قاع الحوض (العضلات التي تستخدمها لإيقاف تدفق البول مؤقتاً) دون شد البطن أو الفخذين أو الأرداف.',
+          'اشدد العضلة للأعلى والداخل لمدة 5 ثوانٍ مع التنفس الطبيعي دون كتم النفس.',
+          'أرخِ العضلة تماماً لمدة 5 ثوانٍ. كرر 10 مرات في الجولة (3 جولات يومياً).'
+        ]
+      },
+      {
+        id: 'pelvic_tilt',
+        name: 'إمالة الحوض (Pelvic Tilts)',
+        category: 'pelvic',
+        sets: 3,
+        reps: '12-15 عدة',
+        routine: 'both',
+        videoId: '6Ayl6IXpgyM',
+        videoTitle: 'How to do a Pelvic Tilt: Core & Pelvis',
+        channel: 'VIGEO',
+        duration: '0:58',
+        searchQuery: 'pelvic tilt exercise proper form lower back',
+        steps: [
+          'استلقِ على ظهرك مع ثني الركبتين وتثبيت القدمين على الأرض.',
+          'شد عضلات أسفل البطن وقاع الحوض واضغط بأسفل ظهرك ليلامس الأرض تماماً (إمالة الحوض للخلف).',
+          'اثبت 3 إلى 5 ثوانٍ مع التنفس بهدوء، ثم أرخِ ببطء.'
+        ]
+      },
+      {
+        id: 'glute_bridge',
+        name: 'كوبري الأرداف (Glute Bridges)',
+        category: 'pelvic',
+        sets: 3,
+        reps: '12-15 عدة',
+        routine: 'both',
+        videoId: 'OUgsJ8-Vi0E',
+        videoTitle: 'How to Perform the Perfect Glute Bridge',
+        channel: 'Airrosti Rehab Centers',
+        duration: '2:20',
+        searchQuery: 'glute bridge exercise proper form',
+        steps: [
+          'استلقِ على ظهرك، اثنِ ركبتيك وثبّت قدميك بعرض الحوض.',
+          'ارفع حوضك للأعلى حتى يشكل الجسم خطاً مستقيماً من الركبتين للكتفين مع عصر الأرداف وقاع الحوض.',
+          'اثبت ثانيتين في الأعلى ثم انزل ببطء فقرة تلو الأخرى.'
+        ]
+      },
+      {
+        id: 'plank',
+        name: 'تمرين اللوح (Plank)',
+        category: 'strength',
+        sets: 3,
+        reps: '45-60 ثانية',
+        routine: 'extra',
+        holdSeconds: 45,
+        videoId: 'pvIjsG5Svck',
+        videoTitle: 'Core Exercise: Plank Form',
+        channel: "Children's Hospital Colorado",
+        duration: '1:06',
+        searchQuery: 'plank exercise proper form tutorial',
+        steps: [
+          'استند على ساعديك وأصابع قدميك واجعل جسمك خطاً مستقيماً تماماً.',
+          'شد عضلات البطن والأرداف ولا تسمح لأسفل الظهر بالهبوط.',
+          'تنفس بانتظام وحافظ على الثبات حتى انتهاء المؤقت.'
+        ]
+      },
+      {
+        id: 'dead_hang',
+        name: 'التعلق الحر (Dead Hang)',
+        category: 'posture',
+        sets: 3,
+        reps: '30-60 ثانية',
+        routine: 'extra',
+        holdSeconds: 30,
+        videoId: 'ghJzaSAI1Nw',
+        videoTitle: 'Why Dead Hangs Fix Shoulder & Spine Mobility',
+        channel: 'Conor Harris',
+        duration: '2:21',
+        searchQuery: 'dead hang exercise shoulder spine decompression',
+        steps: [
+          'أمسك عمود العقلة بقبضة مريحة بعرض الكتفين.',
+          'اترك وزن جسمك يسحبك للأسفل برفق لتفريغ الضغط عن فقرات العمود الفقري.',
+          'تنفس بعمق وأرخِ عضلات الكتفين.'
+        ]
+      },
+      {
+        id: 'pullup',
+        name: 'العقلة (Pull-ups)',
+        category: 'strength',
+        sets: 3,
+        reps: 'حسب الاستطاعة',
+        routine: 'extra',
+        videoId: 'eGo4IYlbE5g',
+        videoTitle: 'The Perfect Pull Up - Do it right!',
+        channel: 'Calisthenicmovement',
+        duration: '4:32',
+        searchQuery: 'pull up proper form tutorial',
+        steps: [
+          'أمسك العمود بقبضة أوسع قليلاً من الكتفين وشد لوحي الكتف للأسفل قبل السحب.',
+          'اسحب صدرك نحو العمود بتحكم دون أرجحة الجسم.',
+          'انزل ببطء حتى فرد الذراعين بالكامل.'
+        ]
+      }
+    ];
+
+    const MAIN_ROUTINE_IDS = ['towel', 'prone_t', 'birddog', 'squat', 'pushup', 'kegel', 'pelvic_tilt'];
+    const RECOVERY_ROUTINE_IDS = ['towel', 'kegel', 'pelvic_tilt', 'glute_bridge'];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (localStorage)
+       ========================================================================= */
+
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultState() {
+      return {
+        // Default workout days: Saturday (6), Monday (1), Wednesday (3), Thursday (4)
+        weeklySchedule: {
+          6: 'workout',
+          0: 'recovery',
+          1: 'workout',
+          2: 'recovery',
+          3: 'workout',
+          4: 'workout',
+          5: 'recovery',
+        },
+        dailyLogs: {},
+        longestStreak: 0,
+      };
+    }
+
+    let appState = loadState();
+    let currentTab = 'today';
+    let exerciseFilter = 'all';
+    let showExtraExercises = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          weeklySchedule: { ...getDefaultState().weeklySchedule, ...(parsed.weeklySchedule || {}) },
+          dailyLogs: parsed.dailyLogs || {},
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function getTodayLog() {
+      const key = getLocalDateKey();
+      if (!appState.dailyLogs[key]) {
+        appState.dailyLogs[key] = {
+          completed: false,
+          modeOverride: null,
+          setsDone: {},
+          walkDone: false,
+          fastDone: false,
+          deskBreaks: 0,
+        };
+      }
+      return appState.dailyLogs[key];
+    }
+
+    function getActiveTodayExercises(log) {
+      const todayDow = new Date().getDay();
+      const defaultMode = appState.weeklySchedule[todayDow] || 'recovery';
+      const activeMode = log.modeOverride || defaultMode;
+      const ids = activeMode === 'workout' ? MAIN_ROUTINE_IDS : RECOVERY_ROUTINE_IDS;
+      return {
+        activeMode,
+        exercises: ids.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean),
+      };
+    }
+
+    /* =========================================================================
+       STREAK & PROGRESS CALCULATIONS
+       ========================================================================= */
+
+    function calculateStats() {
+      const logs = appState.dailyLogs;
+      const completedDates = Object.keys(logs).filter(k => logs[k] && logs[k].completed).sort();
+      const totalCompleted = completedDates.length;
+
+      let totalDeskBreaks = 0;
+      Object.values(logs).forEach(l => {
+        totalDeskBreaks += (l && l.deskBreaks) ? l.deskBreaks : 0;
+      });
+
+      const today = new Date();
+      const todayKey = getLocalDateKey(today);
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const yesterdayKey = getLocalDateKey(yesterday);
+
+      let currentStreak = 0;
+      let cursor = null;
+
+      if (logs[todayKey] && logs[todayKey].completed) {
+        cursor = new Date(today);
+      } else if (logs[yesterdayKey] && logs[yesterdayKey].completed) {
+        cursor = new Date(yesterday);
+      }
+
+      if (cursor) {
+        while (true) {
+          const k = getLocalDateKey(cursor);
+          if (logs[k] && logs[k].completed) {
+            currentStreak++;
+            cursor.setDate(cursor.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+      }
+
+      let maxRun = 0;
+      let run = 0;
+      let prevDate = null;
+      completedDates.forEach(dateStr => {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (prevDate) {
+          const diff = Math.round((dt - prevDate) / (1000 * 60 * 60 * 24));
+          run = diff === 1 ? run + 1 : 1;
+        } else {
+          run = 1;
+        }
+        if (run > maxRun) maxRun = run;
+        prevDate = dt;
+      });
+
+      const longestStreak = Math.max(appState.longestStreak || 0, maxRun, currentStreak);
+      if (longestStreak !== appState.longestStreak) {
+        appState.longestStreak = longestStreak;
+        saveState();
+      }
+
+      let currentStage = null;
+      let nextStage = STAGES[0];
+      for (let i = 0; i < STAGES.length; i++) {
+        if (currentStreak >= STAGES[i].days) {
+          currentStage = STAGES[i];
+          nextStage = STAGES[i + 1] || null;
+        }
+      }
+
+      return { currentStreak, longestStreak, totalCompleted, totalDeskBreaks, currentStage, nextStage };
+    }
+
+    function getTodayCompletionPercent(log, activeExercises) {
+      let totalSets = 0;
+      let doneSets = 0;
+      activeExercises.forEach(ex => {
+        totalSets += ex.sets;
+        const arr = log.setsDone[ex.id] || [];
+        doneSets += arr.filter(Boolean).length;
+      });
+      // Add walk habit as 1 point
+      totalSets += 1;
+      if (log.walkDone) doneSets += 1;
+      return totalSets > 0 ? Math.min(100, Math.round((doneSets / totalSets) * 100)) : 0;
+    }
+
+    /* =========================================================================
+       WEB AUDIO API GENTLE BEEP ENGINE
+       ========================================================================= */
+
+    let audioCtx = null;
+    function playTone(freq = 880, duration = 0.16, count = 1, gap = 0.22) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        for (let i = 0; i < count; i++) {
+          const start = audioCtx.currentTime + i * gap;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.16, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + duration + 0.02);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       TIMERS: REST TIMER, 45-MIN DESK TIMER, HOLD TIMER & GUIDED KEGEL TIMER
+       ========================================================================= */
+
+    // 1. Floating Rest Timer
+    let restTotal = 45;
+    let restRemaining = 45;
+    let restInterval = null;
+
+    function startRestTimer(seconds = 45) {
+      restTotal = seconds;
+      restRemaining = seconds;
+      document.getElementById('rest-timer-bar').classList.remove('hidden');
+      updateRestUI();
+      if (restInterval) clearInterval(restInterval);
+      restInterval = setInterval(() => {
+        restRemaining--;
+        if (restRemaining <= 0) {
+          clearInterval(restInterval);
+          restInterval = null;
+          playTone(880, 0.15, 2, 0.22);
+          showToast('انتهت الراحة! استعد للجولة التالية 💪', '⏱️');
+          stopRestTimer();
+        } else {
+          updateRestUI();
+        }
+      }, 1000);
+    }
+
+    function setRestPreset(sec) { startRestTimer(sec); }
+    function addRestSeconds(sec) {
+      restRemaining += sec;
+      restTotal = Math.max(restTotal, restRemaining);
+      updateRestUI();
+    }
+    function stopRestTimer() {
+      if (restInterval) clearInterval(restInterval);
+      restInterval = null;
+      document.getElementById('rest-timer-bar').classList.add('hidden');
+    }
+    function updateRestUI() {
+      const m = Math.floor(restRemaining / 60);
+      const s = String(restRemaining % 60).padStart(2, '0');
+      document.getElementById('rest-timer-display').textContent = `${m}:${s}`;
+      const pct = Math.max(0, Math.min(100, (restRemaining / restTotal) * 100));
+      document.getElementById('rest-timer-progress').style.width = `${pct}%`;
+    }
+
+    // 2. 45-Minute Desk Movement Timer
+    let deskSecondsLeft = 45 * 60;
+    let deskRunning = false;
+    let deskInterval = null;
+
+    function formatMinSec(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function toggleDeskTimer() {
+      if (deskRunning) {
+        clearInterval(deskInterval);
+        deskInterval = null;
+        deskRunning = false;
+      } else {
+        deskRunning = true;
+        deskInterval = setInterval(() => {
+          deskSecondsLeft--;
+          if (deskSecondsLeft <= 0) {
+            clearInterval(deskInterval);
+            deskInterval = null;
+            deskRunning = false;
+            deskSecondsLeft = 45 * 60;
+            playTone(740, 0.18, 3, 0.24);
+            showToast('حان وقت فك التيبس! قف الآن: دوران أكتاف + 10 قرفصاء 🧍‍♂️', '🔔');
+            updateDeskTimerDOM();
+          } else {
+            updateDeskTimerDOM();
+          }
+        }, 1000);
+      }
+      updateDeskTimerDOM();
+    }
+
+    function resetDeskTimer() {
+      if (deskInterval) clearInterval(deskInterval);
+      deskInterval = null;
+      deskRunning = false;
+      deskSecondsLeft = 45 * 60;
+      updateDeskTimerDOM();
+    }
+
+    function logDeskBreak() {
+      const log = getTodayLog();
+      log.deskBreaks = (log.deskBreaks || 0) + 1;
+      saveState();
+      resetDeskTimer();
+      playTone(980, 0.14, 1);
+      showToast(`ممتاز! تم تسجيل استراحة مكتب #${log.deskBreaks} اليوم`, '⚡');
+      render();
+    }
+
+    function updateDeskTimerDOM() {
+      const disp = document.getElementById('desk-timer-display');
+      const btn = document.getElementById('desk-timer-toggle');
+      if (disp) disp.textContent = formatMinSec(deskSecondsLeft);
+      if (btn) btn.textContent = deskRunning ? 'إيقاف' : 'ابدأ 45د';
+    }
+
+    // 3. Modal Hold Timer (Plank & Dead Hang)
+    let holdDuration = 45;
+    let holdLeft = 45;
+    let holdRunning = false;
+    let holdInterval = null;
+
+    function setHoldDuration(sec) {
+      stopHoldTimer();
+      holdDuration = sec;
+      holdLeft = sec;
+      updateHoldUI();
+    }
+
+    function toggleHoldTimer() {
+      if (holdRunning) {
+        stopHoldTimer();
+      } else {
+        if (holdLeft <= 0) holdLeft = holdDuration;
+        holdRunning = true;
+        updateHoldUI();
+        holdInterval = setInterval(() => {
+          holdLeft--;
+          if (holdLeft <= 0) {
+            stopHoldTimer();
+            holdLeft = 0;
+            updateHoldUI();
+            playTone(920, 0.18, 3, 0.22);
+            showToast('أحسنت! أتممت وقت الثبات بنجاح 🔥', '🏆');
+          } else {
+            updateHoldUI();
+          }
+        }, 1000);
+      }
+    }
+
+    function stopHoldTimer() {
+      if (holdInterval) clearInterval(holdInterval);
+      holdInterval = null;
+      holdRunning = false;
+      updateHoldUI();
+    }
+
+    function updateHoldUI() {
+      const el = document.getElementById('hold-timer-display');
+      const btn = document.getElementById('hold-timer-btn');
+      if (el) el.textContent = `${Math.floor(holdLeft / 60)}:${String(holdLeft % 60).padStart(2, '0')}`;
+      if (btn) btn.textContent = holdRunning ? 'إيقاف' : 'ابدأ';
+    }
+
+    // 4. Built-in Guided Kegel Timer Widget
+    let kegelHoldSec = 5;
+    let kegelPhase = 'idle'; // 'idle' | 'squeeze' | 'relax'
+    let kegelSecondsLeft = 5;
+    let kegelRep = 1;
+    let kegelSet = 1;
+    let kegelRunning = false;
+    let kegelInterval = null;
+    const KEGEL_MAX_REPS = 10;
+    const KEGEL_MAX_SETS = 3;
+
+    function openKegelModal() {
+      document.getElementById('kegel-modal').classList.remove('hidden');
+      updateKegelUI();
+    }
+
+    function closeKegelModal() {
+      pauseKegelTimer();
+      document.getElementById('kegel-modal').classList.add('hidden');
+    }
+
+    function setKegelDuration(sec) {
+      kegelHoldSec = sec;
+      resetKegelTimer();
+    }
+
+    function toggleKegelTimer() {
+      if (kegelRunning) {
+        pauseKegelTimer();
+      } else {
+        if (kegelPhase === 'idle') {
+          kegelPhase = 'squeeze';
+          kegelSecondsLeft = kegelHoldSec;
+          playTone(660, 0.16, 1);
+        }
+        kegelRunning = true;
+        updateKegelUI();
+        kegelInterval = setInterval(tickKegel, 1000);
+      }
+    }
+
+    function pauseKegelTimer() {
+      if (kegelInterval) clearInterval(kegelInterval);
+      kegelInterval = null;
+      kegelRunning = false;
+      updateKegelUI();
+    }
+
+    function resetKegelTimer() {
+      pauseKegelTimer();
+      kegelPhase = 'idle';
+      kegelSecondsLeft = kegelHoldSec;
+      kegelRep = 1;
+      kegelSet = 1;
+      updateKegelUI();
+    }
+
+    function tickKegel() {
+      kegelSecondsLeft--;
+      if (kegelSecondsLeft <= 0) {
+        if (kegelPhase === 'squeeze') {
+          // Switch to Relax
+          kegelPhase = 'relax';
+          kegelSecondsLeft = kegelHoldSec;
+          playTone(440, 0.18, 1);
+        } else {
+          // Completed a Rep
+          if (kegelRep < KEGEL_MAX_REPS) {
+            kegelRep++;
+            kegelPhase = 'squeeze';
+            kegelSecondsLeft = kegelHoldSec;
+            playTone(660, 0.16, 1);
+          } else {
+            // Completed a Set! Auto-check Kegel set in today's log
+            markKegelSetComplete(kegelSet - 1);
+            if (kegelSet < KEGEL_MAX_SETS) {
+              kegelSet++;
+              kegelRep = 1;
+              kegelPhase = 'idle';
+              kegelSecondsLeft = kegelHoldSec;
+              pauseKegelTimer();
+              playTone(880, 0.16, 2, 0.2);
+              showToast(`أحسنت! أتممت الجولة ${kegelSet - 1} من كيجل. خذ نفساً ثم ابدأ الجولة ${kegelSet} 💪`, '✅');
+            } else {
+              // All 3 Sets Completed
+              pauseKegelTimer();
+              kegelPhase = 'idle';
+              kegelSecondsLeft = kegelHoldSec;
+              playTone(1046, 0.18, 3, 0.2);
+              launchConfetti();
+              showToast('ممتاز! أتممت جولات كيجل الـ 3 بالكامل اليوم 🏆', '🎉');
+            }
+          }
+        }
+      }
+      updateKegelUI();
+    }
+
+    function markKegelSetComplete(setIdx) {
+      const log = getTodayLog();
+      if (!log.setsDone['kegel']) log.setsDone['kegel'] = [false, false, false];
+      if (setIdx >= 0 && setIdx < 3) {
+        log.setsDone['kegel'][setIdx] = true;
+        saveState();
+        render();
+      }
+    }
+
+    function updateKegelUI() {
+      [3, 5, 8].forEach(sec => {
+        const btn = document.getElementById(`kegel-dur-${sec}`);
+        if (!btn) return;
+        if (kegelHoldSec === sec) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400 text-cyan-300 transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-[#0B1220] border-slate-800 text-slate-400 hover:border-slate-700 transition';
+        }
+      });
+
+      const ring = document.getElementById('kegel-ring');
+      const label = document.getElementById('kegel-phase-label');
+      const count = document.getElementById('kegel-countdown');
+      const repEl = document.getElementById('kegel-rep-display');
+      const setEl = document.getElementById('kegel-set-display');
+      const toggleBtn = document.getElementById('kegel-toggle-btn');
+
+      if (!ring) return;
+
+      ring.classList.remove('kegel-ring-squeeze', 'kegel-ring-relax');
+      if (kegelPhase === 'squeeze') {
+        ring.classList.add('kegel-ring-squeeze');
+        label.textContent = 'شد عضلات الحوض 💪';
+        label.className = 'text-sm font-black text-cyan-300 text-center px-3';
+      } else if (kegelPhase === 'relax') {
+        ring.classList.add('kegel-ring-relax');
+        label.textContent = 'أرخِ تماماً 🌬️';
+        label.className = 'text-sm font-black text-emerald-400 text-center px-3';
+      } else {
+        label.textContent = 'استعد للبدء';
+        label.className = 'text-sm font-black text-slate-300 text-center px-3';
+      }
+
+      count.textContent = kegelSecondsLeft;
+      repEl.textContent = `${kegelRep} / ${KEGEL_MAX_REPS}`;
+      setEl.textContent = `${kegelSet} / ${KEGEL_MAX_SETS}`;
+      toggleBtn.textContent = kegelRunning ? '⏸ إيقاف مؤقت' : (kegelPhase === 'idle' ? '▶ ابدأ التمرين' : '▶ متابعة');
+    }
+
+    /* =========================================================================
+       VERIFIED CLICKABLE YOUTUBE PREVIEW CARD BUILDER (Zero Broken Iframes)
+       ========================================================================= */
+
+    function buildYouTubeCardHTML(ex) {
+      const watchUrl = `https://www.youtube.com/watch?v=${ex.videoId}`;
+      const thumbUrl = `https://img.youtube.com/vi/${ex.videoId}/hqdefault.jpg`;
+      const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.searchQuery)}`;
+
+      return `
+        <div class="space-y-2">
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+            class="block group rounded-2xl overflow-hidden bg-[#0B1220] border border-slate-700/80 hover:border-cyan-500/60 transition shadow-lg">
+            <!-- 16:9 Thumbnail Area with Offline Fallback -->
+            <div class="relative aspect-video w-full bg-gradient-to-br from-slate-900 via-[#131D31] to-cyan-950 overflow-hidden flex items-center justify-center">
+              <img src="${thumbUrl}" alt="${ex.videoTitle}" loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <!-- Offline Fallback Box -->
+              <div class="hidden absolute inset-0 bg-gradient-to-br from-[#0B1220] via-[#131D31] to-cyan-950/80 flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 mb-2">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <span class="text-xs font-extrabold text-slate-200">${ex.videoTitle}</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">اضغط لفتح الفيديو على يوتيوب</span>
+              </div>
+
+              <!-- Dark Gradient Overlay + Play Button -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-red-600/95 group-hover:bg-red-500 group-hover:scale-110 transition flex items-center justify-center shadow-xl shadow-black/60 border-2 border-white/25">
+                  <svg class="w-6 h-6 text-white mr-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Duration Badge -->
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/80 text-white text-[11px] font-bold tabular-nums">
+                ${ex.duration}
+              </span>
+              <!-- YouTube App Badge -->
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-bold text-slate-200 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span> يفتح في يوتيوب
+              </span>
+            </div>
+
+            <!-- Video Metadata -->
+            <div class="p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate" dir="ltr">${ex.videoTitle}</p>
+                <p class="text-[11px] text-slate-400 font-semibold mt-0.5">${ex.channel}</p>
+              </div>
+              <span class="shrink-0 text-[11px] font-extrabold text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-lg">مشاهدة ↗</span>
+            </div>
+          </a>
+
+          <!-- Backup Search Link -->
+          <div class="flex justify-end">
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-cyan-300 transition px-1">
+              <span>🔍</span> فيديوهات أخرى على يوتيوب
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       OFFLINE ANIMATED SVG GENERATORS (ALL 11 EXERCISES)
+       ========================================================================= */
+
+    function getExerciseSVG(exId) {
+      const floor = `<line x1="20" y1="158" x2="200" y2="158" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>`;
+      switch (exId) {
+        case 'towel':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <path d="M 65 72 A 46 46 0 1 1 155 72" fill="none" stroke="#06B6D4" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="110" y1="110" x2="104" y2="156" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="110" y1="110" x2="116" y2="156" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+            <line x1="110" y1="68" x2="110" y2="112" stroke="#E2E8F0" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="110" cy="52" r="11" fill="#E2E8F0"/>
+            <g class="anim-towel-arms">
+              <line x1="110" y1="72" x2="110" y2="26" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+              <rect x="92" y="21" width="36" height="7" rx="3.5" fill="#F59E0B"/>
+            </g>
+            <circle cx="110" cy="72" r="4" fill="#06B6D4"/>
+          </svg>`;
+
+        case 'prone_t':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="26" y="152" width="168" height="6" rx="3" fill="#1E293B"/>
+            <circle cx="62" cy="138" r="10" fill="#E2E8F0"/>
+            <line x1="74" y1="142" x2="145" y2="144" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+            <line x1="145" y1="144" x2="192" y2="148" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="96" cy="136" r="7" fill="#10B981" class="anim-scapula"/>
+            <g class="anim-prone-arm">
+              <line x1="94" y1="138" x2="128" y2="118" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="128" cy="118" r="4.5" fill="#F59E0B"/>
+            </g>
+          </svg>`;
+
+        case 'birddog':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="30" y="152" width="160" height="6" rx="3" fill="#1E293B"/>
+            <line x1="85" y1="96" x2="85" y2="152" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <line x1="145" y1="96" x2="145" y2="152" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <line x1="145" y1="152" x2="165" y2="152" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <line x1="82" y1="96" x2="148" y2="96" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="66" cy="92" r="10" fill="#E2E8F0"/>
+            <circle cx="115" cy="96" r="5" fill="#10B981"/>
+            <g class="anim-bd-arm"><line x1="85" y1="96" x2="85" y2="146" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/></g>
+            <g class="anim-bd-leg"><line x1="145" y1="96" x2="145" y2="148" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/></g>
+          </svg>`;
+
+        case 'squat':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <line x1="112" y1="140" x2="112" y2="156" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="112" y1="156" x2="124" y2="156" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+            <g class="anim-squat-thigh"><line x1="112" y1="140" x2="112" y2="104" stroke="#CBD5E1" stroke-width="6.5" stroke-linecap="round"/></g>
+            <g class="anim-squat-upper">
+              <line x1="112" y1="104" x2="112" y2="62" stroke="#E2E8F0" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="112" cy="46" r="11" fill="#E2E8F0"/>
+              <g class="anim-squat-arm"><line x1="112" y1="66" x2="112" y2="102" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/></g>
+            </g>
+            <circle cx="112" cy="140" r="3.5" fill="#F59E0B"/>
+          </svg>`;
+
+        case 'pushup':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="26" y="152" width="168" height="6" rx="3" fill="#1E293B"/>
+            <g class="anim-pushup-arm"><line x1="68" y1="104" x2="68" y2="152" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/></g>
+            <g class="anim-pushup-body">
+              <line x1="66" y1="102" x2="185" y2="148" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="50" cy="95" r="10" fill="#E2E8F0"/>
+              <circle cx="122" cy="124" r="4.5" fill="#10B981"/>
+            </g>
+          </svg>`;
+
+        case 'kegel':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            <!-- Pelvis Bowl Outline -->
+            <path d="M 55 58 Q 62 118 110 124 Q 158 118 165 58" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="110" cy="104" r="24" fill="#06B6D4" fill-opacity="0.18" class="anim-kegel-aura"/>
+            <!-- Lifting Pelvic Floor Sling -->
+            <path d="M 70 112 Q 110 132 150 112" fill="none" stroke="#06B6D4" stroke-width="7" stroke-linecap="round" class="anim-kegel-floor"/>
+            <!-- Upward Lift Indicator -->
+            <path d="M 110 96 L 110 66 M 102 74 L 110 66 L 118 74" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="110" y="152" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="bold">شد للأعلى والداخل ثم إرخاء</text>
+          </svg>`;
+
+        case 'pelvic_tilt':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="24" y="152" width="172" height="6" rx="3" fill="#1E293B"/>
+            <circle cx="48" cy="140" r="10" fill="#E2E8F0"/>
+            <!-- Bent Legs -->
+            <line x1="126" y1="142" x2="156" y2="110" stroke="#CBD5E1" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="156" y1="110" x2="172" y2="152" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <!-- Tilting Lower Back & Pelvis -->
+            <g class="anim-pelvic-tilt">
+              <path d="M 60 144 Q 94 134 126 144" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="112" cy="142" r="5.5" fill="#F59E0B"/>
+            </g>
+            <text x="110" y="38" text-anchor="middle" fill="#22D3EE" font-size="11" font-weight="bold">اضغط بأسفل ظهرك للأرض</text>
+          </svg>`;
+
+        case 'glute_bridge':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="24" y="152" width="172" height="6" rx="3" fill="#1E293B"/>
+            <circle cx="50" cy="142" r="10" fill="#E2E8F0"/>
+            <line x1="158" y1="114" x2="168" y2="152" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <g class="anim-bridge-torso">
+              <line x1="64" y1="144" x2="122" y2="144" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+              <line x1="122" y1="144" x2="158" y2="114" stroke="#22D3EE" stroke-width="6.5" stroke-linecap="round"/>
+              <circle cx="122" cy="144" r="6" fill="#F59E0B"/>
+            </g>
+          </svg>`;
+
+        case 'plank':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            ${floor}
+            <rect x="24" y="152" width="172" height="6" rx="3" fill="#1E293B"/>
+            <g class="anim-plank-body">
+              <line x1="72" y1="118" x2="72" y2="150" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <line x1="72" y1="150" x2="52" y2="150" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <line x1="70" y1="116" x2="184" y2="148" stroke="#E2E8F0" stroke-width="8.5" stroke-linecap="round"/>
+              <circle cx="54" cy="111" r="10" fill="#E2E8F0"/>
+              <circle cx="122" cy="131" r="14" fill="none" stroke="#10B981" stroke-width="2.5" class="anim-core-pulse"/>
+            </g>
+          </svg>`;
+
+        case 'dead_hang':
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            <line x1="35" y1="24" x2="185" y2="24" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="94" y1="24" x2="98" y2="66" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+            <line x1="126" y1="24" x2="122" y2="66" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+            <g class="anim-hang-body">
+              <circle cx="110" cy="54" r="10" fill="#E2E8F0"/>
+              <line x1="110" y1="66" x2="110" y2="112" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+              <line x1="110" y1="74" x2="110" y2="104" stroke="#10B981" stroke-width="2.5" stroke-dasharray="3 3"/>
+              <line x1="104" y1="112" x2="104" y2="154" stroke="#CBD5E1" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="116" y1="112" x2="116" y2="154" stroke="#CBD5E1" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+
+        case 'pullup':
+        default:
+          return `<svg viewBox="0 0 220 170" class="w-full h-full">
+            <line x1="35" y1="28" x2="185" y2="28" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <g class="anim-pullup-arms">
+              <line x1="92" y1="28" x2="98" y2="76" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="128" y1="28" x2="122" y2="76" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+            <g class="anim-pullup-body">
+              <circle cx="110" cy="64" r="10" fill="#E2E8F0"/>
+              <line x1="110" y1="76" x2="110" y2="118" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+              <line x1="104" y1="118" x2="104" y2="154" stroke="#CBD5E1" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="116" y1="118" x2="116" y2="154" stroke="#CBD5E1" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    /* =========================================================================
+       USER ACTIONS & MODAL CONTROLLERS
+       ========================================================================= */
+
+    function toggleSet(exId, setIdx, totalSets) {
+      const log = getTodayLog();
+      if (!log.setsDone[exId]) log.setsDone[exId] = Array(totalSets).fill(false);
+      const wasDone = log.setsDone[exId][setIdx];
+      log.setsDone[exId][setIdx] = !wasDone;
+      saveState();
+
+      if (!wasDone) {
+        startRestTimer(45);
+      }
+      render();
+    }
+
+    function setTodayMode(mode) {
+      const log = getTodayLog();
+      log.modeOverride = mode;
+      saveState();
+      render();
+    }
+
+    function toggleHabit(key) {
+      const log = getTodayLog();
+      log[key] = !log[key];
+      saveState();
+      if (log[key]) playTone(880, 0.14, 1);
+      render();
+    }
+
+    function toggleCompleteToday() {
+      const log = getTodayLog();
+      log.completed = !log.completed;
+      saveState();
+      if (log.completed) {
+        playTone(1046, 0.16, 3, 0.2);
+        launchConfetti();
+        const stats = calculateStats();
+        showToast(`كفو! أتممت يومك بنجاح 🔥 الـ Streak الآن: ${stats.currentStreak} يوم`, '🎉');
+      } else {
+        showToast('تم إلغاء تحديد اليوم كمكتمل', '↩️');
+      }
+      render();
+    }
+
+    function toggleScheduleDay(dow) {
+      appState.weeklySchedule[dow] = appState.weeklySchedule[dow] === 'workout' ? 'recovery' : 'workout';
+      saveState();
+      showToast(`تم تعديل يوم ${ARABIC_DAYS[dow]}`, '📅');
+      render();
+    }
+
+    function setExerciseFilter(cat) {
+      exerciseFilter = cat;
+      render();
+    }
+
+    function toggleExtraExercises() {
+      showExtraExercises = !showExtraExercises;
+      render();
+    }
+
+    function openExerciseModal(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      stopHoldTimer();
+
+      document.getElementById('modal-ex-category').textContent = CATEGORY_LABELS[ex.category] || ex.category;
+      document.getElementById('modal-ex-name').textContent = ex.name;
+      document.getElementById('modal-ex-reps').textContent = `${ex.sets} جولات × ${ex.reps}`;
+      document.getElementById('modal-youtube-container').innerHTML = buildYouTubeCardHTML(ex);
+      document.getElementById('modal-ex-svg').innerHTML = getExerciseSVG(ex.id);
+      document.getElementById('modal-ex-steps').innerHTML = ex.steps.map(s => `<li>${s}</li>`).join('');
+
+      // Kegel timer button
+      const kegelBox = document.getElementById('modal-kegel-launch');
+      if (ex.hasKegelTimer) kegelBox.classList.remove('hidden');
+      else kegelBox.classList.add('hidden');
+
+      // Hold timer for Plank & Dead Hang
+      const holdBox = document.getElementById('modal-hold-timer');
+      if (ex.holdSeconds) {
+        holdBox.classList.remove('hidden');
+        setHoldDuration(ex.holdSeconds);
+      } else {
+        holdBox.classList.add('hidden');
+      }
+
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
+
+    function closeExerciseModal() {
+      stopHoldTimer();
+      document.getElementById('exercise-modal').classList.add('hidden');
+    }
+
+    function openCustomModal(html) {
+      document.getElementById('custom-modal-box').innerHTML = html;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+    function closeCustomModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function exportDataJSON() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `qawami-backup-${getLocalDateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل النسخة الاحتياطية بنجاح', '💾');
+      } catch (e) {
+        openCustomModal(`
+          <h3 class="text-base font-extrabold text-white">نسخ البيانات</h3>
+          <textarea id="export-textarea" class="w-full h-36 bg-[#0B1220] border border-slate-700 rounded-xl p-2 text-xs text-cyan-300 font-mono" readonly>${jsonStr}</textarea>
+          <div class="flex gap-2">
+            <button onclick="copyExportText()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 text-navy-950 font-extrabold text-xs">نسخ</button>
+            <button onclick="closeCustomModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">إغلاق</button>
+          </div>
+        `);
+      }
+    }
+
+    function copyExportText() {
+      const el = document.getElementById('export-textarea');
+      if (el) {
+        el.select();
+        document.execCommand('copy');
+        showToast('تم النسخ للحافظة', '📋');
+      }
+    }
+
+    function openImportModal() {
+      openCustomModal(`
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">استيراد نسخة احتياطية 📥</h3>
+          <button onclick="closeCustomModal()" class="w-8 h-8 rounded-lg bg-[#1E293B] text-slate-300">✕</button>
+        </div>
+        <p class="text-xs text-slate-400">اختر ملف JSON أو الصق محتواه هنا:</p>
+        <input type="file" accept=".json,application/json" onchange="handleImportFile(event)" class="block w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300 cursor-pointer" />
+        <textarea id="import-json-input" placeholder='الصق كود JSON هنا...' class="w-full h-28 bg-[#0B1220] border border-slate-700 rounded-xl p-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-cyan-500"></textarea>
+        <div class="flex gap-2">
+          <button onclick="applyImportJSON()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-extrabold text-sm">استعادة</button>
+          <button onclick="closeCustomModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function handleImportFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const inp = document.getElementById('import-json-input');
+        if (inp) inp.value = ev.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function applyImportJSON() {
+      const inp = document.getElementById('import-json-input');
+      if (!inp || !inp.value.trim()) {
+        showToast('اختر ملفاً أو الصق البيانات أولاً', '⚠️');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(inp.value);
+        if (!parsed || typeof parsed !== 'object' || !parsed.dailyLogs) throw new Error();
+        appState = { ...getDefaultState(), ...parsed, weeklySchedule: { ...getDefaultState().weeklySchedule, ...(parsed.weeklySchedule || {}) } };
+        saveState();
+        closeCustomModal();
+        showToast('تمت استعادة البيانات بنجاح ✅', '🎉');
+        render();
+      } catch (e) {
+        showToast('ملف JSON غير صالح', '❌');
+      }
+    }
+
+    function openResetConfirm() {
+      openCustomModal(`
+        <div class="text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center mx-auto text-2xl">⚠️</div>
+          <h3 class="text-base font-extrabold text-white">تصفير جميع البيانات؟</h3>
+          <p class="text-xs text-slate-400">سيتم مسح سجل الأيام والـ Streak بالكامل. يمكنك أخذ نسخة احتياطية أولاً.</p>
+          <div class="flex gap-2 pt-2">
+            <button onclick="confirmResetAll()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-extrabold text-sm">نعم، امسح الكل</button>
+            <button onclick="closeCustomModal()" class="flex-1 py-2.5 rounded-xl bg-[#1E293B] text-slate-200 font-bold text-sm">تراجع</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmResetAll() {
+      appState = getDefaultState();
+      saveState();
+      closeCustomModal();
+      showToast('تم تصفير البيانات', '🗑️');
+      render();
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function launchConfetti() {
+      const colors = ['#06B6D4', '#22D3EE', '#F59E0B', '#FBBF24', '#10B981', '#ffffff'];
+      for (let i = 0; i < 32; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        piece.style.animationDuration = `${1.5 + Math.random() * 1.1}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2900);
+      }
+    }
+
+    /* =========================================================================
+       TAB RENDERERS
+       ========================================================================= */
+
+    function switchTab(tab) {
+      currentTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function renderTodayExerciseRow(ex, log) {
+      const setsArr = log.setsDone[ex.id] || Array(ex.sets).fill(false);
+      const doneCount = setsArr.filter(Boolean).length;
+      const allDone = doneCount === ex.sets;
+
+      const setButtons = Array.from({ length: ex.sets }, (_, idx) => {
+        const isDone = !!setsArr[idx];
+        return `
+          <button onclick="toggleSet('${ex.id}', ${idx}, ${ex.sets})"
+            class="w-10 h-10 rounded-xl font-black text-sm flex items-center justify-center transition active:scale-90 border ${
+              isDone
+                ? 'bg-emerald-500 border-emerald-400 text-navy-950 shadow-md shadow-emerald-500/25'
+                : 'bg-[#0B1220] border-slate-700 text-slate-300 hover:border-cyan-500/60'
+            }">
+            ${isDone ? '✓' : idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-[#131D31] border ${allDone ? 'border-emerald-500/45' : ex.category === 'pelvic' ? 'border-cyan-500/25' : 'border-slate-800'} rounded-2xl p-3.5 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h4 class="text-sm font-extrabold ${allDone ? 'text-emerald-400' : 'text-white'}">${ex.name}</h4>
+                ${ex.category === 'pelvic' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">الحوض</span>' : ''}
+              </div>
+              <p class="text-xs text-cyan-300 font-bold mt-1">${ex.sets} جولات × ${ex.reps}</p>
+            </div>
+            <button onclick="openExerciseModal('${ex.id}')"
+              class="shrink-0 px-2.5 py-1.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/35 text-red-300 text-[11px] font-extrabold flex items-center gap-1 transition active:scale-95">
+              <span>▶</span> فيديو
+            </button>
+          </div>
+
+          ${ex.hasKegelTimer ? `
+            <button onclick="openKegelModal()" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-gradient-to-l from-cyan-500/20 to-emerald-500/20 hover:from-cyan-500/30 hover:to-emerald-500/30 border border-cyan-500/35 text-cyan-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
+              <span>⏱️</span> فتح مؤقت كيجل المُوجّه (5ث شد / 5ث إرخاء)
+            </button>
+          ` : ''}
+
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400 font-bold">الجولات (${doneCount}/${ex.sets}):</span>
+            <div class="flex items-center gap-2">${setButtons}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 1: اليوم
+    function renderTodayTab(stats) {
+      const now = new Date();
+      const todayDow = now.getDay();
+      const log = getTodayLog();
+      const { activeMode, exercises: activeExercises } = getActiveTodayExercises(log);
+      const isFastingSuggested = todayDow === 1 || todayDow === 4;
+      const dailyPct = getTodayCompletionPercent(log, activeExercises);
+
+      const extraExercises = EXERCISES.filter(e => !activeExercises.some(a => a.id === e.id));
+
+      return `
+        <div class="tab-panel space-y-4">
+          <!-- Daily Progress & Streak Banner -->
+          <div class="bg-gradient-to-br from-[#131D31] via-[#131D31] to-amber-950/25 border border-amber-500/25 rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold text-slate-400">إنجاز اليوم</p>
+                <h2 class="text-xl font-black text-white mt-0.5">${dailyPct}% <span class="text-xs font-bold text-cyan-300">مكتمل</span></h2>
+              </div>
+              <div class="flex items-center gap-2 bg-[#0B1220]/90 border border-amber-500/35 rounded-2xl px-3.5 py-2">
+                <span class="text-lg">🔥</span>
+                <div>
+                  <p class="text-base font-black text-amber-400 leading-none">${stats.currentStreak} يوم</p>
+                  <p class="text-[10px] text-slate-400 font-bold mt-0.5">${stats.currentStage ? stats.currentStage.name : 'بداية الرحلة'}</p>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-[#0B1220] rounded-full overflow-hidden border border-slate-800">
+              <div class="h-full bg-gradient-to-l from-emerald-400 via-cyan-400 to-amber-400 rounded-full transition-all duration-500" style="width: ${dailyPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Routine Mode Toggle -->
+          <div class="bg-[#131D31] border border-slate-800 rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+            <button onclick="setTodayMode('workout')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition ${
+              activeMode === 'workout'
+                ? 'bg-cyan-500 text-navy-950 shadow-md shadow-cyan-500/20'
+                : 'text-slate-400 hover:text-white'
+            }">
+              💪 يوم التمرين الأساسي
+            </button>
+            <button onclick="setTodayMode('recovery')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition ${
+              activeMode === 'recovery'
+                ? 'bg-emerald-500 text-navy-950 shadow-md shadow-emerald-500/20'
+                : 'text-slate-400 hover:text-white'
+            }">
+              🌿 يوم الاستشفاء والحوض
+            </button>
+          </div>
+
+          <!-- Exercise Checklist -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-sm font-extrabold text-white">
+                ${activeMode === 'workout' ? 'روتين القوام، القوة والحوض (7 تمارين)' : 'روتين الاستشفاء وتقوية الحوض (4 تمارين)'}
+              </h3>
+              <span class="text-[10px] text-slate-400 font-bold">اضغط الرقم للراحة</span>
+            </div>
+
+            ${activeExercises.map(ex => renderTodayExerciseRow(ex, log)).join('')}
+
+            <!-- Extra Exercises Accordion -->
+            <button onclick="toggleExtraExercises()" class="w-full py-2.5 rounded-2xl bg-[#131D31] hover:bg-[#1E293B] border border-slate-800 text-xs font-bold text-cyan-300 transition">
+              ${showExtraExercises ? '▲ إخفاء التمارين الإضافية (البلانك، التعلق، العقلة)' : '▼ تمارين إضافية اختيارية (البلانك، التعلق، العقلة)'}
+            </button>
+            ${showExtraExercises ? `<div class="space-y-3">${extraExercises.map(ex => renderTodayExerciseRow(ex, log)).join('')}</div>` : ''}
+          </div>
+
+          <!-- Daily Habits & 45-Min Desk Timer -->
+          <div class="space-y-3 pt-1">
+            <h3 class="text-sm font-extrabold text-white px-1">العادات اليومية والحركة المكتبية</h3>
+
+            <!-- 45-Min Desk Timer -->
+            <div class="bg-[#131D31] border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-extrabold text-white">🪑 الحركة المكتبية (كل 45 دقيقة)</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">قف لدقيقتين: دوران أكتاف + 10 قرفصاء</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-cyan-500/15 text-cyan-300 text-xs font-extrabold">اليوم: ${log.deskBreaks || 0}</span>
+              </div>
+              <div class="bg-[#0B1220] border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                <span id="desk-timer-display" class="text-2xl font-black text-cyan-300 tabular-nums">${formatMinSec(deskSecondsLeft)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="desk-timer-toggle" onclick="toggleDeskTimer()" class="px-3 py-2 rounded-xl bg-cyan-500 text-navy-950 text-xs font-extrabold active:scale-95 transition">
+                    ${deskRunning ? 'إيقاف' : 'ابدأ 45د'}
+                  </button>
+                  <button onclick="resetDeskTimer()" class="px-2.5 py-2 rounded-xl bg-[#1E293B] text-slate-300 text-xs font-bold">↺</button>
+                  <button onclick="logDeskBreak()" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold active:scale-95 transition">تمت +1</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Walk 30 min -->
+            <button onclick="toggleHabit('walkDone')" class="w-full p-3.5 rounded-2xl border flex items-center justify-between transition ${
+              log.walkDone ? 'bg-emerald-500/15 border-emerald-500/45' : 'bg-[#131D31] border-slate-800'
+            }">
+              <div class="flex items-center gap-3 text-right">
+                <span class="text-xl">🚶‍♂️</span>
+                <div>
+                  <p class="text-sm font-extrabold ${log.walkDone ? 'text-emerald-300' : 'text-white'}">المشي الحر 30 دقيقة</p>
+                  <p class="text-[11px] text-slate-400">لتنشيط الدورة الدموية وخفض الكورتيزول</p>
+                </div>
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center font-black text-sm border ${
+                log.walkDone ? 'bg-emerald-500 border-emerald-400 text-navy-950' : 'bg-[#0B1220] border-slate-700 text-transparent'
+              }">✓</div>
+            </button>
+
+            <!-- Optional Fasting Toggle -->
+            <button onclick="toggleHabit('fastDone')" class="w-full p-3.5 rounded-2xl border flex items-center justify-between transition ${
+              log.fastDone ? 'bg-amber-500/15 border-amber-500/45' : isFastingSuggested ? 'bg-[#131D31] border-amber-500/35' : 'bg-[#131D31] border-slate-800'
+            }">
+              <div class="flex items-center gap-3 text-right">
+                <span class="text-xl">🌙</span>
+                <div>
+                  <p class="text-sm font-extrabold ${log.fastDone ? 'text-amber-300' : 'text-white'}">
+                    يوم صيام (اختياري)
+                    ${isFastingSuggested ? '<span class="text-[10px] text-amber-400 font-bold mr-1">• مقترح اليوم</span>' : ''}
+                  </p>
+                  <p class="text-[11px] text-slate-400">الإثنين والخميس لصفاء الذهن وحرق الدهون الحشوية</p>
+                </div>
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center font-black text-sm border ${
+                log.fastDone ? 'bg-amber-400 border-amber-300 text-navy-950' : 'bg-[#0B1220] border-slate-700 text-transparent'
+              }">✓</div>
+            </button>
+          </div>
+
+          <!-- Complete Day CTA -->
+          <div class="pt-2">
+            <button onclick="toggleCompleteToday()" class="w-full py-4 rounded-2xl font-black text-base transition active:scale-[0.98] shadow-xl ${
+              log.completed
+                ? 'bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300'
+                : 'bg-gradient-to-l from-cyan-500 to-emerald-500 text-navy-950 shadow-cyan-500/20'
+            }">
+              ${log.completed ? '✅ تم إتمام اليوم بنجاح (اضغط للتعديل)' : '🔥 إتمام اليوم وتحديث الـ Streak'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 2: الجدول
+    function renderScheduleTab() {
+      const todayDow = new Date().getDay();
+      const todayKey = getLocalDateKey();
+
+      const rows = WEEK_ORDER.map(dow => {
+        const mode = appState.weeklySchedule[dow];
+        const isToday = dow === todayDow;
+        const isFasting = dow === 1 || dow === 4;
+
+        return `
+          <button onclick="toggleScheduleDay(${dow})" class="w-full p-3.5 rounded-2xl border text-right flex items-center justify-between gap-2 transition active:scale-[0.99] ${
+            isToday ? 'bg-[#131D31] border-cyan-500/60 shadow-lg shadow-cyan-950/30' : 'bg-[#131D31] border-slate-800 hover:border-slate-700'
+          }">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-sm font-extrabold text-white">${ARABIC_DAYS[dow]}</span>
+                ${isToday ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold">اليوم</span>' : ''}
+                ${isFasting ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold">🌙 صيام</span>' : ''}
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-bold">كيجل يومي</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">
+                ${mode === 'workout' ? 'تمرين أساسي: القوام + القوة + كيجل وإمالة الحوض' : 'استشفاء: مرونة + كيجل وكوبري الأرداف + مشي 30د'}
+              </p>
+            </div>
+            <span class="shrink-0 text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl border ${
+              mode === 'workout'
+                ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            }">
+              ${mode === 'workout' ? '💪 تمرين' : '🌿 استشفاء'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // 28-Day Heatmap
+      const cells = [];
+      const today = new Date();
+      for (let i = 27; i >= 0; i--) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() - i);
+        const key = getLocalDateKey(dt);
+        const log = appState.dailyLogs[key];
+        const done = log && log.completed;
+        const partial = log && !done && (log.walkDone || log.fastDone || log.deskBreaks > 0 || Object.keys(log.setsDone || {}).length > 0);
+        const isToday = key === todayKey;
+
+        let cls = 'bg-[#0B1220] border-slate-800 text-slate-500';
+        if (done) cls = 'bg-emerald-500 border-emerald-400 text-navy-950 font-black';
+        else if (partial) cls = 'bg-cyan-500/30 border-cyan-400/50 text-cyan-200 font-bold';
+        if (isToday) cls += ' ring-2 ring-cyan-400 ring-offset-2 ring-offset-[#131D31]';
+
+        cells.push(`<div title="${key}" class="aspect-square rounded-xl border flex items-center justify-center text-[11px] ${cls}">${dt.getDate()}</div>`);
+      }
+
+      return `
+        <div class="tab-panel space-y-5">
+          <div class="space-y-2.5">
+            <div class="px-1">
+              <h2 class="text-base font-extrabold text-white">الجدول الأسبوعي (السبت ← الجمعة)</h2>
+              <p class="text-xs text-slate-400">أيام التمرين الافتراضية: السبت، الإثنين، الأربعاء، الخميس — اضغط أي يوم لتعديله</p>
+            </div>
+            ${rows}
+          </div>
+
+          <div class="bg-[#131D31] border border-slate-800 rounded-3xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-white">خريطة الالتزام (آخر 28 يوماً)</h3>
+              <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span>مكتمل</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-cyan-500/40 inline-block"></span>جزئي</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-2">${cells.join('')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 3: التمارين
+    function renderExercisesTab() {
+      const cats = ['all', 'posture', 'pelvic', 'strength'];
+      const filtered = exerciseFilter === 'all'
+        ? EXERCISES
+        : EXERCISES.filter(e => e.category === exerciseFilter);
+
+      const pills = cats.map(c => `
+        <button onclick="setExerciseFilter('${c}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+          exerciseFilter === c
+            ? 'bg-cyan-500 text-navy-950 shadow-md shadow-cyan-500/20'
+            : 'bg-[#131D31] text-slate-300 border border-slate-800 hover:border-slate-700'
+        }">
+          ${CATEGORY_LABELS[c]}
+        </button>
+      `).join('');
+
+      const cards = filtered.map(ex => `
+        <div class="bg-[#131D31] border border-slate-800 rounded-3xl p-4 space-y-3.5">
+          <!-- Header with Offline Animated SVG Icon -->
+          <div class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-2xl bg-[#0B1220] border border-slate-800 p-1 shrink-0 flex items-center justify-center overflow-hidden">
+              ${getExerciseSVG(ex.id)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">${CATEGORY_LABELS[ex.category]}</span>
+              <h3 class="text-sm font-black text-white mt-1 leading-snug">${ex.name}</h3>
+              <p class="text-xs text-emerald-400 font-bold mt-0.5">${ex.sets} جولات × ${ex.reps}</p>
+            </div>
+          </div>
+
+          <!-- Verified YouTube Video Preview Card -->
+          ${buildYouTubeCardHTML(ex)}
+
+          <!-- Interactive Tool Buttons (Kegel Timer / Hold Timer) -->
+          ${ex.hasKegelTimer ? `
+            <button onclick="openKegelModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 text-navy-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition">
+              <span>⏱️</span> تشغيل مؤقت كيجل التفاعلي (شد / إرخاء)
+            </button>
+          ` : ''}
+
+          ${ex.holdSeconds ? `
+            <button onclick="openExerciseModal('${ex.id}')" class="w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>⏱️</span> فتح مؤقت الثبات (${ex.holdSeconds} ثانية)
+            </button>
+          ` : ''}
+
+          <!-- Step-by-Step Arabic Cues -->
+          <div class="bg-[#0B1220] border border-slate-800/90 rounded-2xl p-3 space-y-1.5">
+            <p class="text-[11px] font-extrabold text-cyan-300">خطوات الأداء الصحيح:</p>
+            <ol class="space-y-1 text-xs text-slate-300 leading-relaxed list-decimal list-inside">
+              ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="tab-panel space-y-4">
+          <div class="px-1">
+            <h2 class="text-base font-extrabold text-white">مكتبة التمارين الموثّقة</h2>
+            <p class="text-xs text-slate-400">كل تمرين مزوّد بفيديو يوتيوب مباشر وشرح عربي ورسم توضيحي بدون إنترنت</p>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${pills}</div>
+          <div class="space-y-4">${cards}</div>
+        </div>
+      `;
+    }
+
+    // TAB 4: المراحل
+    function renderStagesTab(stats) {
+      const stagesHTML = STAGES.map(stage => {
+        const unlocked = stats.longestStreak >= stage.days || stats.currentStreak >= stage.days;
+        const isNext = stats.nextStage && stats.nextStage.id === stage.id;
+        const pct = Math.min(100, Math.round((stats.currentStreak / stage.days) * 100));
+
+        return `
+          <div class="rounded-2xl p-4 border transition ${
+            unlocked
+              ? 'bg-gradient-to-l from-[#131D31] to-amber-950/25 border-amber-500/45 gold-glow'
+              : isNext
+                ? 'bg-[#131D31] border-cyan-500/40'
+                : 'bg-[#131D31]/70 border-slate-800/80 opacity-80'
+          }">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl border ${
+                  unlocked ? 'bg-amber-500/20 border-amber-400/40' : 'bg-[#0B1220] border-slate-800 grayscale'
+                }">
+                  ${unlocked ? stage.icon : '🔒'}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-sm font-extrabold ${unlocked ? 'text-amber-300' : 'text-white'}">${stage.name}</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${unlocked ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${stage.days} يوم</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${stage.desc}</p>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold ${unlocked ? 'text-emerald-400' : 'text-slate-400'}">${unlocked ? 'مفتوحة ✓' : `${pct}%`}</span>
+            </div>
+            ${!unlocked && isNext ? `
+              <div class="mt-3 w-full h-1.5 bg-[#0B1220] rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-cyan-400 to-amber-400 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="tab-panel space-y-5">
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-[#131D31] border border-amber-500/35 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] text-slate-400 font-bold">الـ Streak الحالي</p>
+              <p class="text-2xl font-black text-amber-400 mt-1">🔥 ${stats.currentStreak}</p>
+            </div>
+            <div class="bg-[#131D31] border border-slate-800 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] text-slate-400 font-bold">أطول Streak</p>
+              <p class="text-2xl font-black text-white mt-1">🏆 ${stats.longestStreak}</p>
+            </div>
+            <div class="bg-[#131D31] border border-slate-800 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] text-slate-400 font-bold">الأيام المكتملة</p>
+              <p class="text-2xl font-black text-emerald-400 mt-1">✅ ${stats.totalCompleted}</p>
+            </div>
+            <div class="bg-[#131D31] border border-slate-800 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] text-slate-400 font-bold">استراحات المكتب</p>
+              <p class="text-2xl font-black text-cyan-300 mt-1">🪑 ${stats.totalDeskBreaks}</p>
+            </div>
+          </div>
+
+          <!-- 6 Stages -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-white px-1">مراحل الالتزام (6 مراحل)</h3>
+            ${stagesHTML}
+          </div>
+
+          <!-- Install Instructions -->
+          <div class="bg-[#131D31] border border-cyan-500/25 rounded-3xl p-4 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-cyan-300">📱 تثبيت التطبيق على شاشة الهاتف</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white">أندرويد (Chrome):</strong> افتح الملف في كروم ← اضغط القائمة (⋮) ← اختر <strong>الإضافة إلى الشاشة الرئيسية</strong>.
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white">آيفون (Safari):</strong> افتح الصفحة في سفاري ← اضغط زر المشاركة ← اختر <strong>إضافة إلى الصفحة الرئيسية</strong>.
+            </p>
+          </div>
+
+          <!-- Backup & Reset -->
+          <div class="bg-[#131D31] border border-slate-800 rounded-3xl p-4 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-white mb-1">النسخ الاحتياطي والبيانات</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="exportDataJSON()" class="py-3 px-3 rounded-xl bg-[#0B1220] hover:bg-[#1E293B] border border-slate-700 text-slate-200 text-xs font-bold transition">💾 تصدير JSON</button>
+              <button onclick="openImportModal()" class="py-3 px-3 rounded-xl bg-[#0B1220] hover:bg-[#1E293B] border border-slate-700 text-slate-200 text-xs font-bold transition">📥 استيراد JSON</button>
+            </div>
+            <button onclick="openResetConfirm()" class="w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-400 text-xs font-bold transition">
+              🗑️ تصفير جميع البيانات
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MAIN RENDER LOOP & EVENT BINDINGS
+       ========================================================================= */
+
+    function render() {
+      const stats = calculateStats();
+      const now = new Date();
+      document.getElementById('header-date').textContent = new Intl.DateTimeFormat('ar-EG', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      }).format(now);
+      document.getElementById('header-streak').textContent = stats.currentStreak;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.classList.toggle('text-cyan-400', active);
+        btn.classList.toggle('bg-cyan-500/10', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      const main = document.getElementById('main-content');
+      if (currentTab === 'today') main.innerHTML = renderTodayTab(stats);
+      else if (currentTab === 'schedule') main.innerHTML = renderScheduleTab();
+      else if (currentTab === 'exercises') main.innerHTML = renderExercisesTab();
+      else if (currentTab === 'stages') main.innerHTML = renderStagesTab(stats);
+    }
+
+    document.getElementById('exercise-modal').addEventListener('click', e => {
+      if (e.target.id === 'exercise-modal') closeExerciseModal();
+    });
+    document.getElementById('kegel-modal').addEventListener('click', e => {
+      if (e.target.id === 'kegel-modal') closeKegelModal();
+    });
+    document.getElementById('custom-modal').addEventListener('click', e => {
+      if (e.target.id === 'custom-modal') closeCustomModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      updateKegelUI();
+    });
+  </script>
+</body>
+</html>
